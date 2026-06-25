@@ -13,7 +13,8 @@ inventory = [
         "ingredients_text": "Filtered water, almonds, cane sugar, sea salt, locust bean gum, gellan gum, natural flavor.",
         "price": 3.99,
         "stock": 50,
-        "barcode": "025293000984"
+        "barcode": "025293000984",
+        "description": "Smooth and creamy organic almond milk."
     },
     {
         "id": 2,
@@ -22,7 +23,8 @@ inventory = [
         "ingredients_text": "Organic brown rice flour, water.",
         "price": 4.49,
         "stock": 30,
-        "barcode": "737628011862"
+        "barcode": "737628011862",
+        "description": "Gluten-free brown rice pasta."
     },
     {
         "id": 3,
@@ -31,7 +33,8 @@ inventory = [
         "ingredients_text": "Carbonated water, high fructose corn syrup, caramel color, sugar, phosphoric acid, caffeine, citric acid, natural flavor.",
         "price": 1.99,
         "stock": 80,
-        "barcode": "012000000133"
+        "barcode": "012000000133",
+        "description": "Classic carbonated soft drink."
     }
 ]
 
@@ -187,6 +190,9 @@ def update_item(item_id):
 
     if "ingredients_text" in data:
         item["ingredients_text"] = str(data["ingredients_text"])
+
+    if "description" in data:
+        item["description"] = str(data["description"])
 
     return jsonify(item), 200
 

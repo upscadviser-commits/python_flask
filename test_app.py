@@ -136,13 +136,15 @@ def test_add_item_with_barcode_external_api_fallback_to_mock_db(mock_get, client
 def test_update_item_success(client):
     payload = {
         "price": 4.99,
-        "stock": 60
+        "stock": 60,
+        "description": "Updated Description"
     }
     rv = client.patch('/inventory/1', json=payload)
     assert rv.status_code == 200
     data = rv.get_json()
     assert data['price'] == 4.99
     assert data['stock'] == 60
+    assert data['description'] == "Updated Description"
 
 def test_update_item_not_found(client):
     rv = client.patch('/inventory/999', json={"price": 1.0})
