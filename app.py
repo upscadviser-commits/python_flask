@@ -23,11 +23,20 @@ inventory = [
         "price": 4.49,
         "stock": 30,
         "barcode": "737628011862"
+    },
+    {
+        "id": 3,
+        "product_name": "Pepsi Cola",
+        "brands": "Pepsi",
+        "ingredients_text": "Carbonated water, high fructose corn syrup, caramel color, sugar, phosphoric acid, caffeine, citric acid, natural flavor.",
+        "price": 1.99,
+        "stock": 80,
+        "barcode": "012000000133"
     }
 ]
 
 # Next ID tracking
-next_id = 3
+next_id = 4
 
 # Local Mock Database for OpenFoodFacts API fallback / simulation
 MOCK_OFF_DATABASE = {
